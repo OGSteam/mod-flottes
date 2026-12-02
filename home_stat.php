@@ -29,7 +29,11 @@ $zoom = $pub_zoom;
 
 if (isset($pub_zoom_change_y) && isset($pub_zoom_change_x)) $zoom = ($zoom == "true" ? "false" : "true");
 
-$quet = $db->sql_query("SELECT coordinates FROM " . TABLE_USER_BUILDING . " WHERE coordinates<>'' and user_id =" . $user_data['user_id'] . " LIMIT 1 ;");
+$quet = $db->sql_query("SELECT CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`) AS coordinates"
+    . " FROM " . TABLE_USER_BUILDING . " object"
+    . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
+    . " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id`"
+    . " WHERE user.`id` = " . (int)$user_data['user_id'] . " AND object.`type` = 'planet' LIMIT 1");
 if ($result = $db->sql_fetch_row($quet));
 else {
     echo "<center>Statistiques indisponibe</center>";
