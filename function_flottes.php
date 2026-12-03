@@ -79,10 +79,13 @@ function mod_flottes_get_ship($ship, $add = false)
 			$out = "selectionnez une planète.";
 		}
 	} else {
-		$request = "UPDATE " . TABLE_MOD_FLOTTES . " SET " . TABLE_MOD_FLOTTES . ".planet_id=(SELECT " . TABLE_USER_BUILDING . ".planet_id FROM " . TABLE_USER_BUILDING . " WHERE ";
-		$request .= TABLE_USER_BUILDING . ".planet_name=" . TABLE_MOD_FLOTTES . ".planet_name AND ";
-		$request .= TABLE_USER_BUILDING . ".coordinates=" . TABLE_MOD_FLOTTES . ".coordinates AND ";
-		$request .= TABLE_USER_BUILDING . ".user_id=" . TABLE_MOD_FLOTTES . ".user_id )";
+		$request = "UPDATE " . TABLE_MOD_FLOTTES . " SET " . TABLE_MOD_FLOTTES . ".planet_id=(SELECT object.`id`"
+			. " FROM " . TABLE_USER_BUILDING . " object"
+			. " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
+			. " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id` WHERE ";
+		$request .= "object.`name`=" . TABLE_MOD_FLOTTES . ".planet_name AND ";
+		$request .= "CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`)=" . TABLE_MOD_FLOTTES . ".coordinates AND ";
+		$request .= "user.`id`=" . TABLE_MOD_FLOTTES . ".user_id LIMIT 1)";
 		$request .= "  WHERE " . TABLE_MOD_FLOTTES . ".user_id=" . $user_data['user_id'] . " ";
 
 		if (!($result = $db->sql_query($request))) {
@@ -285,11 +288,12 @@ function compte_planet($iduser, $nbpla, $game)
 
 	if (!isset($nbpla) || $nbpla == 0) $nbpla = $nb_planet;
 
-	$request = "select planet_id ";
-	$request .= " from " . TABLE_USER_BUILDING;
-	$request .= " where user_id = " . $iduser;
-	$request .= " and planet_id < 299 ";
-	$request .= " order by planet_id";
+	$request = "SELECT object.`id`";
+	$request .= " FROM " . TABLE_USER_BUILDING . " object";
+	$request .= " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id`";
+	$request .= " WHERE user.`id` = " . (int)$iduser;
+	$request .= " AND object.`type` IN ('planet', 'moon')";
+	$request .= " ORDER BY object.`id`";
 
 	$result = $db->sql_query($request);
 
