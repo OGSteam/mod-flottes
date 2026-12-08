@@ -28,7 +28,7 @@ buttons_bar($pub_subaction);
 
 global $nbj;
 
-$nb_planete = find_nb_planete_user($user_data["user_id"]);
+$nb_planete = getPlanetCountForPlayer($user_data["id"]);
 
 // total points
 $total = 0;
@@ -90,30 +90,30 @@ if ($result = $db->sql_query($request)) {
 
     // Boucle pour les planètes
     for ($i = 101; $i <= ($nb_planete + 100); $i++) {
-        $mic += $user_defence[$i][$mic_lang];
-        $mip += $user_defence[$i][$mip_lang];
-        $pb += $user_defence[$i][$pb_lang];
-        $gb += $user_defence[$i][$gb_lang];
-        $lm += $user_defence[$i][$lm_lang];
-        $lle += $user_defence[$i][$lle_lang];
-        $llo += $user_defence[$i][$llo_lang];
-        $cg += $user_defence[$i][$cg_lang];
-        $ai += $user_defence[$i][$ai_lang];
-        $lp += $user_defence[$i][$lp_lang];
+        $mic += $player_defense[$i][$mic_lang];
+        $mip += $player_defense[$i][$mip_lang];
+        $pb += $player_defense[$i][$pb_lang];
+        $gb += $player_defense[$i][$gb_lang];
+        $lm += $player_defense[$i][$lm_lang];
+        $lle += $player_defense[$i][$lle_lang];
+        $llo += $player_defense[$i][$llo_lang];
+        $cg += $player_defense[$i][$cg_lang];
+        $ai += $player_defense[$i][$ai_lang];
+        $lp += $player_defense[$i][$lp_lang];
     }
 
     // Boucle pour les lunes
     for ($i = 201; $i <= ($nb_planete + 100); $i++) {
-        $mic += $user_defence[$i][$mic_lang];
-        $mip += $user_defence[$i][$mip_lang];
-        $pb += $user_defence[$i][$pb_lang];
-        $gb += $user_defence[$i][$gb_lang];
-        $lm += $user_defence[$i][$lm_lang];
-        $lle += $user_defence[$i][$lle_lang];
-        $llo += $user_defence[$i][$llo_lang];
-        $cg += $user_defence[$i][$cg_lang];
-        $ai += $user_defence[$i][$ai_lang];
-        $lp += $user_defence[$i][$lp_lang];
+        $mic += $player_defense[$i][$mic_lang];
+        $mip += $player_defense[$i][$mip_lang];
+        $pb += $player_defense[$i][$pb_lang];
+        $gb += $player_defense[$i][$gb_lang];
+        $lm += $player_defense[$i][$lm_lang];
+        $lle += $player_defense[$i][$lle_lang];
+        $llo += $player_defense[$i][$llo_lang];
+        $cg += $player_defense[$i][$cg_lang];
+        $ai += $player_defense[$i][$ai_lang];
+        $lp += $player_defense[$i][$lp_lang];
     }
 
     ////// Nom du joueur In Game

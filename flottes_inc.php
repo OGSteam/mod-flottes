@@ -3,8 +3,8 @@
 /***************************************************************************
  *   filename    : flottes_inc.php
  *   desc.       : 1.06
- *   Author      : Conrad des Dragons 
- *   created     : 
+ *   Author      : Conrad des Dragons
+ *   created     :
  *   modified    : AirBAT
  *   last modif. : Added MyBB preview/convertion
  ***************************************************************************/
@@ -18,7 +18,7 @@ if (!defined("TABLE_MOD_FLOTTES_ADM"))  // Controle de doublon (deja défini dan
 define("IN_MOD_FLOTTES", "ok");
 $forbidden = true;
 
-use Ogsteam\Ogspy\Model\User_Building_Model;
+use Ogsteam\Ogspy\Model\Player_Building_Model;
 
 require_once("mod/flottes/flottes_lang.php");
 
@@ -50,10 +50,10 @@ if ($result = $db->sql_query($request)) {
 
 <script>
 	<?php
-	$user_id = $user_data["user_id"];
-	$user_building = (new User_Building_Model())->select_user_building_list($user_id);
-	$nb_planet = find_nb_planete_user($user_data["user_id"]);
-	$nb_moon = find_nb_moon_user($user_data["user_id"]);
+	$user_id = $user_data["id"];
+	$user_building = (new Player_Building_Model())->select_player_building_list($user_id);
+	$nb_planet = getPlanetCountForPlayer($user_data["player_id"]);
+	$nb_moon = find_nb_moon_user($user_data["player_id"]);
 	$name = $coordinates = $fields = $temperature = $satellite = "";
 	foreach ($user_building as $planet) {
 		$name .= "'" . $planet["planet_name"] . "', ";
@@ -114,7 +114,7 @@ if ($result = $db->sql_query($request)) {
 			document.getElementById(id).style.color = 'yellow';
 		}
 
-		return (true);
+		return true;
 	}
 
 	function clear_box() {
@@ -204,7 +204,7 @@ if ($result = $db->sql_query($request)) {
 </script>
 
 <?php
-$user_empire = user_get_empire($user_data['user_id']);
+$user_empire = player_get_empire($user_data['player_id']);
 $user_building = $user_empire["building"];
 $user_defence = $user_empire["defence"];
 $user_technology = $user_empire["technology"];
@@ -245,7 +245,7 @@ if (list($group_id) = $db->sql_fetch_row($result)) {
 	$request = "SELECT group_name FROM " . TABLE_GROUP . " WHERE group_id=" . $group_id . " ";
 	$result = $db->sql_query($request);
 	list($group_name) = $db->sql_fetch_row($result);
-	if ($user_data["user_admin"] != 1) {
+	if ($user_data["admin"] != 1) {
 		$request = "SELECT COUNT(*) FROM " . TABLE_USER_GROUP . " WHERE group_id=" . $group_id . " AND user_id=" . $user_data['user_id'];
 		$result = $db->sql_query($request);
 		list($row) = $db->sql_fetch_row($result);

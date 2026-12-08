@@ -325,14 +325,14 @@ buttons_bar($pub_subaction);
         <tr>
             <?php
             // verification du partage empire
-            $request = "SELECT DISTINCT " . TABLE_USER . ".user_id, " . TABLE_USER . ".user_name FROM " . TABLE_USER . " LEFT JOIN " . TABLE_MOD_FLOTTES . " on " . TABLE_USER . ".user_id=" . TABLE_MOD_FLOTTES . ".user_id WHERE " . TABLE_MOD_FLOTTES . ".activate='1' AND " . TABLE_MOD_FLOTTES . ".user_id='" . $user_data["user_id"] . "'";
+            $request = "SELECT DISTINCT " . TABLE_USER . ".user_id, " . TABLE_USER . ".user_name FROM " . TABLE_USER . " LEFT JOIN " . TABLE_MOD_FLOTTES . " on " . TABLE_USER . ".user_id=" . TABLE_MOD_FLOTTES . ".user_id WHERE " . TABLE_MOD_FLOTTES . ".activate='1' AND " . TABLE_MOD_FLOTTES . ".user_id='" . $user_data["id"] . "'";
             $result = $db->sql_query($request);
-            $validemp = ($db->sql_fetch_row($result) == 1 || $user_data["user_admin"] == 1) ? true : false;
+            $validemp = ($db->sql_fetch_row($result) == 1 || $user_data["admin"] == 1) ? true : false;
 
             // je suis admin, ou dans le groupe "mod_flottes" ou j'ai peut etre été autorisé a voir qq de particulier
-            if ($user_data["user_admin"] == 1 || !$forbidden || !empty($ids_autorised)) {
+            if ($user_data["admin"] == 1 || !$forbidden || !empty($ids_autorised)) {
 
-                if ($user_data["user_admin"] == 1) {
+                if ($user_data["admin"] == 1) {
                     //              $request = "SELECT DISTINCT ".TABLE_USER.".user_id, user_name FROM ".TABLE_MOD_FLOTTES." LEFT JOIN ".TABLE_USER." on ".TABLE_USER.".user_id=".TABLE_MOD_FLOTTES.".user_id WHERE ".TABLE_MOD_FLOTTES.".activate='1'";
                     $request = "SELECT DISTINCT " . TABLE_USER . ".user_id, user_name FROM " . TABLE_USER . " ";
                 } else {
@@ -450,8 +450,8 @@ else {
                 if (check_var($flottes_user_id, "Special", "#^[[:digit:]\-]+$#") && $flottes_user_id != -1 && $flottes_user_id != '' && $ok) {
 
                     // saugarde et changement de user_data['user_id'] (je vois pas comment faire autrement car get_flottes l'utilise)
-                    $user_id = $user_data["user_id"];
-                    $user_data["user_id"] = $flottes_user_id;
+                    $user_id = $user_data["id"];
+                    $user_data["id"] = $flottes_user_id;
 
 
                     switch ($pub_subaction2) {
@@ -481,7 +481,7 @@ else {
                     }
 
                     // restitution de l'id:
-                    $user_data["user_id"] = $user_id;
+                    $user_data["id"] = $user_id;
                 }
 
         ?>

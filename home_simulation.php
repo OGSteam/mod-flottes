@@ -3,9 +3,9 @@
 /***************************************************************************
  *	filename	: home_simulation.php
  *	desc.		: 1.03
- *	Author		: 
- *	created		: 
- *	modified	: 
+ *	Author		:
+ *	created		:
+ *	modified	:
  ***************************************************************************/
 
 if (!defined('IN_SPYOGAME')) {
@@ -17,7 +17,7 @@ if (!defined('IN_MOD_FLOTTES')) {
 }
 
 require_once("./mod/flottes/flottes_lang.php");
-$user_empire = user_get_empire($user_data["user_id"]);
+$user_empire = player_get_empire($user_data["id"]);
 $user_building = $user_empire["building"];
 $user_defence = $user_empire["defence"];
 
@@ -314,14 +314,14 @@ Deutérium
 		</th>
 	</tr>
 	<tr>
-		<td class="c" colspan="19">Poids en points de chaque planete</th>
+		<td class="c" colspan="19">Poids en points de chaque planète</th>
 	</tr>
 	<tr>
 		<th><a>Batiments</a></th>
 		<?php
 		$lab_max = 0;
 		for ($i = $start; $i <= $start + $nplapage - 1; $i++) {
-			echo "\t<input type='hidden' id='building_" . $i . "' value='" . implode(array_slice($user_building[$i], 11), "<>") . "' />";
+			echo "\t<input type='hidden' id='building_" . $i . "' value='" . implode("<>", array_slice($user_building[$i], 11)) . "' />";
 			echo "\t" . "<th colspan='2'><font color='lime'><div id='building_pts_" . $i . "'>-</div></font></th>" . "\n";
 			if ($lab_max < $user_building[$i][$lab_lang]) $lab_max = $user_building[$i][$lab_lang];
 		}
@@ -350,8 +350,8 @@ Deutérium
 		<th><a>Lunes</a></th>
 		<?php
 		for ($i = 10; $i <= 18; $i++) {
-			echo "\t<input type='hidden' id='lune_b_" . $i . "' value='" . implode(array_slice($user_building[$i], 11), "<>") . "' />";
-			echo "\t<input type='hidden' id='lune_d_" . $i . "' value='" . implode($user_defence[$i], "<>") . "' />";
+			echo "\t<input type='hidden' id='lune_b_" . $i . "' value='" . implode("<>", array_slice($user_building[$i], 11)) . "' />";
+			echo "\t<input type='hidden' id='lune_d_" . $i . "' value='" . implode("<>", $user_defence[$i]) . "' />";
 			echo "\t<th colspan='2'><font color='lime'><div id='lune_pts_" . $i . "'>-</div></font></th>" . "\n";
 		}
 		?>

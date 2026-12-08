@@ -185,13 +185,13 @@ if (sizeof($dates) > 0) {
     $title = "Basé sur vos données dans \"Empire\" et les stats de " . $nom_player . " du " . date("d M Y H:i", $last_date["general"]);
     echo "<tr><td class='c' colspan='2'>Divers " . help(null, $title) . "</td></tr>";
 
-    $user_empire = user_get_empire($user_data["user_id"]);
+    $user_empire = player_get_empire($user_data["id"]);
     $user_building = $user_empire["building"];
     $user_defence = $user_empire["defence"];
     $user_technology = $user_empire["technology"];
 
     $b = round(all_building_cumulate(array_slice($user_building, 0, 9)) / 1000);
-    $d = round(all_defence_cumulate(array_slice($user_defence, 0, 9)) / 1000);
+    $d = round(all_defense_cumulate(array_slice($user_defence, 0, 9)) / 1000);
     $l = round(all_lune_cumulate(array_slice($user_building, 9, 9), array_slice($user_defence, 9, 9)) / 1000);
     $t = round(all_technology_cumulate($user_technology) / 1000);
     $f = $last["general_pts"] - $b - $d - $l - $t;
@@ -205,7 +205,7 @@ if (sizeof($dates) > 0) {
     $planet_name = array();
     for ($i = 1; $i <= 9; $i++) {
         $b = round(all_building_cumulate(array_slice($user_building, $i - 1, 1)) / 1000);
-        $d = round(all_defence_cumulate(array_slice($user_defence, $i - 1, 1)) / 1000);
+        $d = round(all_defense_cumulate(array_slice($user_defence, $i - 1, 1)) / 1000);
         $l = round(all_lune_cumulate(array_slice($user_building, $i + 8, 1), array_slice($user_defence, $i + 8, 1)) / 1000);
         if ($b != 0 || $d != 0 || $l != 0) {
             $planet[] = $b + $d + $l;
@@ -214,7 +214,7 @@ if (sizeof($dates) > 0) {
     }
 
     if ($b == 0 && $d == 0 && $l == 0 && $t == 0) echo "<th align='center'>Pas de données dans empire</th></tr></table>";
-    else echo "<td align='center' width='400'><img src='index.php?action=graphic_pie&values=" . implode($planet, "_x_") . "&legend=" . implode($planet_name, "_x_") . "&title=Proportion des planetes - lunes comprises' alt='pas de graphique disponible'/></td></tr></table>\n";
+    else echo "<td align='center' width='400'><img src='index.php?action=graphic_pie&values=" . implode("_x_" , $planet) . "&legend=" . implode("_x_" ,$planet_name) . "&title=Proportion des planetes - lunes comprises' alt='pas de graphique disponible'/></td></tr></table>\n";
     ?>
     <br />
 
