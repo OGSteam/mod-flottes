@@ -6,9 +6,9 @@
 /***************************************************************************
  *    filename    : function_flottes.php
  *    desc.       : 1.0.3
- *    Link        : https://www.ogsteam.eu 
+ *    Link        : https://www.ogsteam.eu
  *    Author      :  Conrad des Dragons
- *    created     : 
+ *    created     :
  *    modified    : AirBAT
  ***************************************************************************/
 //secu
@@ -26,7 +26,7 @@ function mod_flottes_get_ship($ship, $add = false)
 
 	global $user_data, $mod_flottes_lang, $db, $members_data, $table_prefix;
 
-	$user_empire = user_get_empire($user_data["user_id"]);
+	$user_empire = player_get_empire($user_data["id"]);
 	$user_building = $user_empire["building"];
 	// FLOTTESTOEMPIRE ajout de $table_prefix dans global
 
@@ -233,7 +233,7 @@ function buttons_bar($subaction)
 	// ------------------------
 
 	//  BOUTON Admin
-	if ($user_data["user_admin"] == 1) {
+	if ($user_data["admin"] == 1) {
 		if ($subaction == "admin") {
 			echo '<td class="menu_on" width="12.5%">Administration</td>' . "\n";
 		} else {
@@ -245,7 +245,7 @@ function buttons_bar($subaction)
 	// ------------------------
 
 	//  BOUTON Xtense2
-	if ($user_data["user_admin"] == 1) {
+	if ($user_data["admin"] == 1) {
 		if ($subaction == "xtense2") {
 			echo '<td class="menu_on" width="12.5%">Xtense2</td>' . "\n";
 		} else {
