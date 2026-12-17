@@ -3,9 +3,9 @@
 /***************************************************************************
  *	filename	: home_def.php
  *	desc.		: 1.03
- *	Author		: 
- *	created		: 
- *	modified	: 
+ *	Author		:
+ *	created		:
+ *	modified	:
  ***************************************************************************/
 
 if (!defined('IN_SPYOGAME')) {
@@ -20,9 +20,9 @@ require_once("./mod/flottes/flottes_lang.php");
 require_once("./includes/" . $phpfonc . ".php");
 //require_once("parameters/lang_empire.php");
 
-$user_flottes = user_get_empire($user_data["user_id"]);
+$user_flottes = player_get_empire($user_data["player_id"]);
 $user_building = $user_flottes["building"];
-$user_defence = $user_flottes["defence"];
+$user_defence = $user_flottes["defense"];
 $user_technology = $user_flottes["technology"];
 
 $affplanet = compte_planet($user_data['user_id'], $nplapage, $gameselect);

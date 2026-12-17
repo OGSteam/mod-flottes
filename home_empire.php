@@ -3,8 +3,8 @@
 /***************************************************************************
  *	filename	: home_empire.php
  *	desc.		: 1.05
- *	Author		: 
- *	created		: 
+ *	Author		:
+ *	created		:
  *	modified	:
  ***************************************************************************/
 
@@ -21,10 +21,11 @@ require_once("./includes/" . $phpfonc . ".php");
 
 if ($gameselect == 'OGAME') require_once("parameters/lang_empire.php");
 
-$user_empire = user_get_empire($user_data["user_id"]);
+$user_empire = player_get_empire($user_data["player_id"]);
 $user_building = $user_empire["building"];
-$user_defence = $user_empire["defence"];
+$user_defence = $user_empire["defense"];
 $user_technology = $user_empire["technology"];
+$production_player = (new \Ogsteam\Ogspy\Model\Player_Model())->get_player_data((int)$user_data['player_id']) ?: [];
 
 $affplanet = compte_planet($user_data['user_id'], $nplapage, $gameselect);
 //var_dump($affplanet);
@@ -130,8 +131,10 @@ else $view = $pub_view;
 
 			for ($i = $start; $i <= $start + $nplapage - 1; $i++) {
 				$M = $user_building[$i][$m_lang];
-				if ($M != "") $production = production("M", $M, $user_data['off_geologue']);
-				else $production = "&nbsp";
+				if ($M != "") {
+					$prod_tmp = mod_flottes_production('M', $user_building[$i], $user_technology, $production_player, $server_config);
+					$production = isset($prod_tmp['M']) ? (int)floor($prod_tmp['M']) : 0;
+				} else $production = "&nbsp";
 
 				echo "\t" . "<th>" . $production . "</th>" . "\n";
 			}
@@ -140,8 +143,10 @@ else $view = $pub_view;
 
 			for ($i = $start; $i <= $start + $nplapage - 1; $i++) {
 				$C = $user_building[$i][$c_lang];
-				if ($C != "") $production = production("C", $C, $user_data['off_geologue']);
-				else $production = "&nbsp";
+				if ($C != "") {
+					$prod_tmp = mod_flottes_production('C', $user_building[$i], $user_technology, $production_player, $server_config);
+					$production = isset($prod_tmp['C']) ? (int)floor($prod_tmp['C']) : 0;
+				} else $production = "&nbsp";
 
 				echo "\t" . "<th>" . $production . "</th>" . "\n";
 			}
@@ -152,9 +157,12 @@ else $view = $pub_view;
 				$D = $user_building[$i][$d_lang];
 				$temperature = $user_building[$i]["temperature_max"];
 				$CEF = $user_building[$i][$cef_lang];
-				$CEF_consumption = consumption($cef_lang, $CEF);
-				if ($D != "") $production = floor(production("D", $D, $user_data['off_geologue'], $temperature_max) - $CEF_consumption);
-				else $production = "&nbsp";
+				$cef_consum_res = mod_flottes_production('CEF', $user_building[$i], $user_technology, $production_player, $server_config);
+				$CEF_consumption = -($cef_consum_res['D'] ?? 0);
+				if ($D != "") {
+					$prod_tmp = mod_flottes_production('D', $user_building[$i], $user_technology, $production_player, $server_config);
+					$production = isset($prod_tmp['D']) ? (int)floor($prod_tmp['D'] - $CEF_consumption) : 0;
+				} else $production = "&nbsp";
 
 				echo "\t" . "<th>" . $production . "</th>" . "\n";
 			}
@@ -169,12 +177,17 @@ else $view = $pub_view;
 				$CEF = $user_building[$i][$cef_lang];
 				$Sat = $user_building[$i]["Sat"];
 				if ($Sat == "") $sat = 0;
-				$temperature = $user_building[$i]["temperature"];
+				$temperature = $user_building[$i]["temperature_max"];
 
 				$production_CES = $production_CEF = $production_Sat = 0;
-				$production_CES = production($ces_lang, $CES);
-				$production_CEF = production($cef_lang, $CEF);
-				$production_Sat = production_sat($temperature_max, $officier = 0);
+				$prod_tmp = mod_flottes_production('CES', $user_building[$i], $user_technology, $production_player, $server_config);
+				$production_CES = $prod_tmp['NRJ'] ?? 0;
+
+				$prod_tmp = mod_flottes_production('CEF', $user_building[$i], $user_technology, $production_player, $server_config);
+				$production_CEF = $prod_tmp['NRJ'] ?? 0;
+
+				$prod_tmp = mod_flottes_production('SAT', $user_building[$i], $user_technology, $production_player, $server_config);
+				$production_Sat = $prod_tmp['NRJ'] ?? 0;
 
 				$production = $production_CES + $production_CEF + $production_Sat;
 				if ($production == 0) $production = "&nbsp";

@@ -27,7 +27,7 @@ buttons_bar($pub_subaction);
 
 global $nbj;
 
-$nb_planete = find_nb_planete_user($user_data["user_id"]);
+$nb_planete = getPlanetCountForPlayer($user_data["player_id"]);
 
 // total points
 $total = 0;
@@ -87,32 +87,17 @@ if ($result = $db->sql_query($request)) {
     // On initialise tout à 0
     $mic = $mip = $pb = $gb = $lm = $lle = $llo = $cg = $ai = $lp = 0;
 
-    // Boucle pour les planètes
-    for ($i = 101; $i <= ($nb_planete + 100); $i++) {
-        $mic += $user_defence[$i][$mic_lang];
-        $mip += $user_defence[$i][$mip_lang];
-        $pb += $user_defence[$i][$pb_lang];
-        $gb += $user_defence[$i][$gb_lang];
-        $lm += $user_defence[$i][$lm_lang];
-        $lle += $user_defence[$i][$lle_lang];
-        $llo += $user_defence[$i][$llo_lang];
-        $cg += $user_defence[$i][$cg_lang];
-        $ai += $user_defence[$i][$ai_lang];
-        $lp += $user_defence[$i][$lp_lang];
-    }
-
-    // Boucle pour les lunes
-    for ($i = 201; $i <= ($nb_planete + 100); $i++) {
-        $mic += $user_defence[$i][$mic_lang];
-        $mip += $user_defence[$i][$mip_lang];
-        $pb += $user_defence[$i][$pb_lang];
-        $gb += $user_defence[$i][$gb_lang];
-        $lm += $user_defence[$i][$lm_lang];
-        $lle += $user_defence[$i][$lle_lang];
-        $llo += $user_defence[$i][$llo_lang];
-        $cg += $user_defence[$i][$cg_lang];
-        $ai += $user_defence[$i][$ai_lang];
-        $lp += $user_defence[$i][$lp_lang];
+    foreach ($user_defence as $defense) {
+        $mic += $defense[$mic_lang] ?? 0;
+        $mip += $defense[$mip_lang] ?? 0;
+        $pb += $defense[$pb_lang] ?? 0;
+        $gb += $defense[$gb_lang] ?? 0;
+        $lm += $defense[$lm_lang] ?? 0;
+        $lle += $defense[$lle_lang] ?? 0;
+        $llo += $defense[$llo_lang] ?? 0;
+        $cg += $defense[$cg_lang] ?? 0;
+        $ai += $defense[$ai_lang] ?? 0;
+        $lp += $defense[$lp_lang] ?? 0;
     }
 
     //ajout de calcul
