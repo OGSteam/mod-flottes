@@ -19,15 +19,9 @@ if (!defined('IN_SPYOGAME')) {
 
 // insertion du langage flotte
 require_once("./mod/flottes/flottes_lang.php");
+require_once __DIR__ . '/core/Production.php';
 
 // Fonctions
-function mod_flottes_production($type, array $building, array $technology, array $player, array $config)
-{
-	$building['coordinates'] = $building['coordinates']
-		?? $building['galaxy'] . ':' . $building['system'] . ':' . $building['row'];
-	return ogame_production_building($type, $building, $technology, $player, $config);
-}
-
 function mod_flottes_get_ship($ship, $add = false)
 {
 
