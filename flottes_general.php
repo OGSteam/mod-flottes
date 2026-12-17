@@ -451,7 +451,9 @@ else {
 
                     // saugarde et changement de user_data['user_id'] (je vois pas comment faire autrement car get_flottes l'utilise)
                     $user_id = $user_data["id"];
+                    $player_id = $user_data["player_id"];
                     $user_data["id"] = $flottes_user_id;
+                    $user_data["player_id"] = (new \Ogsteam\Ogspy\Model\Player_Model())->get_game_player_id_for_user((int)$flottes_user_id);
 
 
                     switch ($pub_subaction2) {
@@ -482,6 +484,7 @@ else {
 
                     // restitution de l'id:
                     $user_data["id"] = $user_id;
+                    $user_data["player_id"] = $player_id;
                 }
 
         ?>

@@ -17,9 +17,9 @@ if (!defined('IN_MOD_FLOTTES')) {
 }
 
 require_once("./mod/flottes/flottes_lang.php");
-$user_empire = player_get_empire($user_data["id"]);
+$user_empire = player_get_empire($user_data["player_id"]);
 $user_building = $user_empire["building"];
-$user_defence = $user_empire["defence"];
+$user_defence = $user_empire["defense"];
 
 $affplanet = compte_planet($user_data['user_id'], $nplapage, $gameselect);
 //echo $affplanet[0]." - ".$affplanet[1]." - ".$affplanet[2]." - ".$affplanet[3];

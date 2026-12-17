@@ -21,12 +21,19 @@ if (!defined('IN_SPYOGAME')) {
 require_once("./mod/flottes/flottes_lang.php");
 
 // Fonctions
+function mod_flottes_production($type, array $building, array $technology, array $player, array $config)
+{
+	$building['coordinates'] = $building['coordinates']
+		?? $building['galaxy'] . ':' . $building['system'] . ':' . $building['row'];
+	return ogame_production_building($type, $building, $technology, $player, $config);
+}
+
 function mod_flottes_get_ship($ship, $add = false)
 {
 
 	global $user_data, $mod_flottes_lang, $db, $members_data, $table_prefix;
 
-	$user_empire = player_get_empire($user_data["id"]);
+	$user_empire = player_get_empire($user_data["player_id"]);
 	$user_building = $user_empire["building"];
 	// FLOTTESTOEMPIRE ajout de $table_prefix dans global
 

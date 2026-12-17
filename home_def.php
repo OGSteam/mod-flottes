@@ -20,9 +20,9 @@ require_once("./mod/flottes/flottes_lang.php");
 require_once("./includes/" . $phpfonc . ".php");
 //require_once("parameters/lang_empire.php");
 
-$user_flottes = player_get_empire($user_data["id"]);
+$user_flottes = player_get_empire($user_data["player_id"]);
 $user_building = $user_flottes["building"];
-$user_defence = $user_flottes["defence"];
+$user_defence = $user_flottes["defense"];
 $user_technology = $user_flottes["technology"];
 
 $affplanet = compte_planet($user_data['user_id'], $nplapage, $gameselect);

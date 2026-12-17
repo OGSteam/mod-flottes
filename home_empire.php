@@ -21,10 +21,11 @@ require_once("./includes/" . $phpfonc . ".php");
 
 if ($gameselect == 'OGAME') require_once("parameters/lang_empire.php");
 
-$user_empire = player_get_empire($user_data["id"]);
+$user_empire = player_get_empire($user_data["player_id"]);
 $user_building = $user_empire["building"];
-$user_defence = $user_empire["defence"];
+$user_defence = $user_empire["defense"];
 $user_technology = $user_empire["technology"];
+$production_player = (new \Ogsteam\Ogspy\Model\Player_Model())->get_player_data((int)$user_data['player_id']) ?: [];
 
 $affplanet = compte_planet($user_data['user_id'], $nplapage, $gameselect);
 //var_dump($affplanet);
@@ -131,12 +132,7 @@ else $view = $pub_view;
 			for ($i = $start; $i <= $start + $nplapage - 1; $i++) {
 				$M = $user_building[$i][$m_lang];
 				if ($M != "") {
-					// Use modern API: ogame_production_building() and keep legacy rounding/format
-					$tmp_build = array('M' => (int)$M);
-					$tmp_player = array('off_geologue' => $user_data['off_geologue'], 'off_ingenieur' => 0, 'off_full' => 0, 'class' => 'none');
-					$tmp_tech = array('NRJ' => 0, 'Plasma' => 0);
-					$tmp_srv = array('speed_uni' => 1);
-					$prod_tmp = ogame_production_building('M', $tmp_build, $tmp_tech, $tmp_player, $tmp_srv);
+					$prod_tmp = mod_flottes_production('M', $user_building[$i], $user_technology, $production_player, $server_config);
 					$production = isset($prod_tmp['M']) ? (int)floor($prod_tmp['M']) : 0;
 				} else $production = "&nbsp";
 
@@ -148,11 +144,7 @@ else $view = $pub_view;
 			for ($i = $start; $i <= $start + $nplapage - 1; $i++) {
 				$C = $user_building[$i][$c_lang];
 				if ($C != "") {
-					$tmp_build = array('C' => (int)$C);
-					$tmp_player = array('off_geologue' => $user_data['off_geologue'], 'off_ingenieur' => 0, 'off_full' => 0, 'class' => 'none');
-					$tmp_tech = array('NRJ' => 0, 'Plasma' => 0);
-					$tmp_srv = array('speed_uni' => 1);
-					$prod_tmp = ogame_production_building('C', $tmp_build, $tmp_tech, $tmp_player, $tmp_srv);
+					$prod_tmp = mod_flottes_production('C', $user_building[$i], $user_technology, $production_player, $server_config);
 					$production = isset($prod_tmp['C']) ? (int)floor($prod_tmp['C']) : 0;
 				} else $production = "&nbsp";
 
@@ -165,19 +157,10 @@ else $view = $pub_view;
 				$D = $user_building[$i][$d_lang];
 				$temperature = $user_building[$i]["temperature_max"];
 				$CEF = $user_building[$i][$cef_lang];
-				// Legacy consumption('CEF', $CEF) returned a negative value: -($result['D'])
-				// Recreate that semantics using the modern API
-				$tmp_srv = array('speed_uni' => 1);
-				$tmp_player = array('off_ingenieur' => 0, 'off_geologue' => 0, 'off_full' => 0, 'class' => 'none');
-				$tmp_tech = array('NRJ' => 0, 'Plasma' => 0);
-				$cef_consum_res = ogame_production_building('CEF', array('CEF' => (int)$CEF, 'temperature_max' => $temperature), $tmp_tech, $tmp_player, $tmp_srv);
-				$CEF_consumption = -($cef_consum_res['D'] ?? 0); // keep legacy negative-sign semantics
+				$cef_consum_res = mod_flottes_production('CEF', $user_building[$i], $user_technology, $production_player, $server_config);
+				$CEF_consumption = -($cef_consum_res['D'] ?? 0);
 				if ($D != "") {
-					$tmp_build = array('D' => (int)$D, 'temperature_max' => $temperature);
-					$tmp_player = array('off_geologue' => $user_data['off_geologue'], 'off_ingenieur' => 0, 'off_full' => 0, 'class' => 'none');
-					$tmp_tech = array('NRJ' => 0, 'Plasma' => 0);
-					$tmp_srv = array('speed_uni' => 1);
-					$prod_tmp = ogame_production_building('D', $tmp_build, $tmp_tech, $tmp_player, $tmp_srv);
+					$prod_tmp = mod_flottes_production('D', $user_building[$i], $user_technology, $production_player, $server_config);
 					$production = isset($prod_tmp['D']) ? (int)floor($prod_tmp['D'] - $CEF_consumption) : 0;
 				} else $production = "&nbsp";
 
@@ -194,25 +177,16 @@ else $view = $pub_view;
 				$CEF = $user_building[$i][$cef_lang];
 				$Sat = $user_building[$i]["Sat"];
 				if ($Sat == "") $sat = 0;
-				$temperature = $user_building[$i]["temperature"];
+				$temperature = $user_building[$i]["temperature_max"];
 
 				$production_CES = $production_CEF = $production_Sat = 0;
-				// CES -> energy production
-				$tmp_build = array('CES' => (int)$CES);
-				$tmp_player = array('off_ingenieur' => 0, 'off_geologue' => 0, 'off_full' => 0, 'class' => 'none');
-				$tmp_tech = array('NRJ' => 0, 'Plasma' => 0);
-				$tmp_srv = array('speed_uni' => 1);
-				$prod_tmp = ogame_production_building('CES', $tmp_build, $tmp_tech, $tmp_player, $tmp_srv);
+				$prod_tmp = mod_flottes_production('CES', $user_building[$i], $user_technology, $production_player, $server_config);
 				$production_CES = $prod_tmp['NRJ'] ?? 0;
 
-				// CEF -> energy (and deut consumption handled elsewhere via consumption())
-				$tmp_build = array('CEF' => (int)$CEF, 'temperature_max' => $temperature);
-				$prod_tmp = ogame_production_building('CEF', $tmp_build, $tmp_tech, $tmp_player, $tmp_srv);
+				$prod_tmp = mod_flottes_production('CEF', $user_building[$i], $user_technology, $production_player, $server_config);
 				$production_CEF = $prod_tmp['NRJ'] ?? 0;
 
-				// SAT -> energy per sat
-				$tmp_build = array('SAT' => (int)$Sat, 'temperature_max' => $temperature);
-				$prod_tmp = ogame_production_building('SAT', $tmp_build, $tmp_tech, $tmp_player, $tmp_srv);
+				$prod_tmp = mod_flottes_production('SAT', $user_building[$i], $user_technology, $production_player, $server_config);
 				$production_Sat = $prod_tmp['NRJ'] ?? 0;
 
 				$production = $production_CES + $production_CEF + $production_Sat;

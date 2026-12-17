@@ -185,9 +185,9 @@ if (sizeof($dates) > 0) {
     $title = "Basé sur vos données dans \"Empire\" et les stats de " . $nom_player . " du " . date("d M Y H:i", $last_date["general"]);
     echo "<tr><td class='c' colspan='2'>Divers " . help(null, $title) . "</td></tr>";
 
-    $user_empire = player_get_empire($user_data["id"]);
+    $user_empire = player_get_empire($user_data["player_id"]);
     $user_building = $user_empire["building"];
-    $user_defence = $user_empire["defence"];
+    $user_defence = $user_empire["defense"];
     $user_technology = $user_empire["technology"];
 
     $b = round(all_building_cumulate(array_slice($user_building, 0, 9)) / 1000);

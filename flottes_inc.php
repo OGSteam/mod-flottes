@@ -50,14 +50,13 @@ if ($result = $db->sql_query($request)) {
 
 <script>
 	<?php
-	$user_id = $user_data["id"];
-	$user_building = (new Player_Building_Model())->select_player_building_list($user_id);
+	$user_building = (new Player_Building_Model())->select_player_building_list($user_data["player_id"]);
 	$nb_planet = getPlanetCountForPlayer($user_data["player_id"]);
 	$nb_moon = find_nb_moon_user($user_data["player_id"]);
 	$name = $coordinates = $fields = $temperature = $satellite = "";
 	foreach ($user_building as $planet) {
-		$name .= "'" . $planet["planet_name"] . "', ";
-		$coordinates .= "'" . $planet["coordinates"] . "', ";
+		$name .= "'" . $planet["name"] . "', ";
+		$coordinates .= "'" . $planet["galaxy"] . ':' . $planet["system"] . ':' . $planet["row"] . "', ";
 		$fields .= "'" . $planet["fields"] . "', ";
 		$temperature .= "'" . $planet["temperature_min"] . "', ";
 		$satellite .= "'" . $planet["Sat"] . "', ";
@@ -206,7 +205,7 @@ if ($result = $db->sql_query($request)) {
 <?php
 $user_empire = player_get_empire($user_data['player_id']);
 $user_building = $user_empire["building"];
-$user_defence = $user_empire["defence"];
+$user_defence = $user_empire["defense"];
 $user_technology = $user_empire["technology"];
 
 //variable des vaiseaux
